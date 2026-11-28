@@ -1,0 +1,12 @@
+# Dependencies (none at runtime, but just in case)
+node_modules
+
+# Packaged extension
+*.zip
+dist
+
+# Editor & OS
+.vscode/
+.idea
+.DS_Store
+*.log

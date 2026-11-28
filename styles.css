@@ -1,0 +1,232 @@
+/* Shared styles for the popup and the options page. */
+
+:root {
+  --bg: #ffffff;
+  --panel: #f7f7fb;
+  --border: #e4e4ef;
+  --ink: #1c1c28;
+  --ink-dim: #6b6b80;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --radius: 10px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 14px;
+}
+
+/* ---- Popup sizing ---- */
+body.popup {
+  width: 380px;
+  max-height: 580px;
+  overflow-y: auto;
+}
+
+/* ---- Top bar ---- */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 2;
+}
+.bar__logo {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* ---- Layout ---- */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 13px;
+}
+label.inline {
+  margin-right: 4px;
+}
+.muted {
+  color: var(--ink-dim);
+  font-weight: 400;
+  font-size: 12px;
+}
+
+/* ---- Inputs ---- */
+textarea,
+input[type="text"],
+input[type="password"],
+select {
+  width: 100%;
+  font-family: var(--font);
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 10px;
+  resize: vertical;
+}
+textarea:focus,
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+}
+select {
+  width: auto;
+  cursor: pointer;
+}
+
+/* ---- Buttons ---- */
+.primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  padding: 11px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+}
+.primary:hover {
+  background: var(--accent-hover);
+}
+.primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.smallbtn {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--ink);
+}
+.smallbtn:hover {
+  border-color: var(--accent);
+}
+.smallbtn--primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.smallbtn--primary:hover {
+  background: var(--accent-hover);
+}
+.linkbtn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+.linkbtn:hover {
+  text-decoration: underline;
+}
+
+/* ---- Status messages ---- */
+.status {
+  font-size: 12.5px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin: 0;
+  background: var(--panel);
+  color: var(--ink-dim);
+}
+.status--error {
+  background: #fef2f2;
+  color: var(--danger);
+}
+.status--success {
+  background: #f0fdf4;
+  color: var(--success);
+}
+
+/* ---- Options page ---- */
+body.options {
+  background: #f4f4f9;
+  padding: 28px 16px;
+}
+.card {
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px;
+}
+.card h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+.card h2 {
+  margin: 24px 0 10px;
+  font-size: 15px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.field > span {
+  font-size: 13px;
+  color: var(--ink-dim);
+  font-weight: 600;
+}
+.field a {
+  color: var(--accent);
+}
+.field .row input {
+  flex: 1;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+}
+@media (max-width: 480px) {
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+}

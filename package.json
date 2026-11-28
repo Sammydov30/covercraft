@@ -1,0 +1,11 @@
+{
+  "name": "covercraft",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser extension that turns a highlighted job description into a tailored cover letter.",
+  "scripts": {
+    "lint": "node scripts/check.mjs",
+    "test": "node --test tests/"
+  }
+}

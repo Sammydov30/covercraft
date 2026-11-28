@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="options">
+    <div class="card">
+      <h1>✉️ CoverCraft — Settings</h1>
+      <p class="muted">
+        Everything here is stored only in your browser and used to write your cover letters.
+      </p>
+
+      <h2>AI provider</h2>
+      <label class="field">
+        <span>API key <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer">(get a free one)</a></span>
+        <div class="row">
+          <input id="apiKey" type="password" placeholder="paste your key" />
+          <button id="toggleKey" class="smallbtn" type="button">Show</button>
+        </div>
+      </label>
+      <label class="field">
+        <span>API base URL</span>
+        <input id="baseUrl" type="text" />
+      </label>
+      <label class="field">
+        <span>Model</span>
+        <input id="model" type="text" />
+      </label>
+
+      <h2>About you</h2>
+      <div class="grid2">
+        <label class="field"><span>Full name</span><input id="name" type="text" /></label>
+        <label class="field"><span>Email</span><input id="email" type="text" /></label>
+        <label class="field"><span>Phone</span><input id="phone" type="text" /></label>
+        <label class="field">
+          <span>Tone</span>
+          <select id="tone">
+            <option value="professional">Professional</option>
+            <option value="enthusiastic">Enthusiastic</option>
+            <option value="concise">Concise</option>
+            <option value="warm">Warm</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">
+        <span>Notes (optional — things to emphasize, e.g. "relocating to Berlin")</span>
+        <textarea id="notes" rows="2"></textarea>
+      </label>
+
+      <h2>Your CV</h2>
+      <label class="field">
+        <span>Default CV text (used automatically when you generate)</span>
+        <textarea id="cv" rows="12" placeholder="Paste your full CV / resume text here…"></textarea>
+      </label>
+
+      <div class="row-between">
+        <button id="save" class="primary">Save settings</button>
+        <span id="status" class="status" hidden></span>
+      </div>
+    </div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

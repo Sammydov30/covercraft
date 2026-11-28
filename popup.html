@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="popup">
+    <header class="bar">
+      <span class="bar__logo">✉️ CoverCraft</span>
+      <button id="openOptions" class="linkbtn" title="Settings">⚙ Settings</button>
+    </header>
+
+    <main class="stack">
+      <section>
+        <div class="row-between">
+          <label for="jd">Job description</label>
+          <button id="reread" class="linkbtn" title="Re-read the highlighted text">↻ Re-read selection</button>
+        </div>
+        <textarea id="jd" rows="5" placeholder="Highlight a job description on the page, or paste it here…"></textarea>
+      </section>
+
+      <section>
+        <div class="row-between">
+          <label for="cv">Your CV</label>
+          <span class="muted" id="cvSource">saved CV</span>
+        </div>
+        <textarea id="cv" rows="5" placeholder="Your CV text (saved in Settings, or upload/paste here)…"></textarea>
+        <div class="row">
+          <button id="uploadBtn" class="smallbtn">⤒ Upload .txt</button>
+          <button id="saveCvBtn" class="smallbtn">Save as default</button>
+          <input id="cvFile" type="file" accept=".txt,.md,text/plain" hidden />
+        </div>
+      </section>
+
+      <section class="row">
+        <label for="tone" class="inline">Tone</label>
+        <select id="tone">
+          <option value="professional">Professional</option>
+          <option value="enthusiastic">Enthusiastic</option>
+          <option value="concise">Concise</option>
+          <option value="warm">Warm</option>
+        </select>
+      </section>
+
+      <button id="generate" class="primary">Generate cover letter</button>
+
+      <p id="status" class="status" hidden></p>
+
+      <section id="outputWrap" hidden>
+        <div class="row-between">
+          <label for="output">Your cover letter</label>
+          <div class="row">
+            <button id="regenerate" class="smallbtn">↻ Regenerate</button>
+            <button id="copyBtn" class="smallbtn smallbtn--primary">⧉ Copy</button>
+          </div>
+        </div>
+        <textarea id="output" rows="10" readonly></textarea>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
