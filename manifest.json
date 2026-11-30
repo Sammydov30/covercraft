@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "CoverCraft — AI Cover Letter Generator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Highlight a job description on any page and instantly generate a tailored cover letter from your CV.",
   "permissions": ["activeTab", "scripting", "storage", "contextMenus"],
   "host_permissions": [
@@ -12,6 +12,21 @@
   "background": {
     "service_worker": "background.js"
   },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "all_frames": false,
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["panel.html"],
+      "matches": ["<all_urls>"]
+    }
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_title": "Generate a cover letter",

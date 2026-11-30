@@ -17,6 +17,18 @@ if (manifest.manifest_version !== 3) {
 }
 console.log("✓ manifest.json is valid Manifest V3");
 
+// 1b. The vendored pdf.js must be present and complete (the CV PDF reader needs
+//     both the library and its worker; a truncated download breaks silently).
+for (const [file, min, needle] of [
+  ["vendor/pdf.min.mjs", 100_000, "getDocument"],
+  ["vendor/pdf.worker.min.mjs", 500_000, null],
+]) {
+  const src = readFileSync(file, "utf8");
+  if (src.length < min) throw new Error(`${file} looks truncated (${src.length} bytes)`);
+  if (needle && !src.includes(needle)) throw new Error(`${file} is missing "${needle}"`);
+  console.log(`✓ ${file} present (${(src.length / 1024).toFixed(0)} KB)`);
+}
+
 // 2. Syntax-check every .js file (package.json has "type": "module").
 function collectJs(dir) {
   return readdirSync(dir).flatMap((name) => {

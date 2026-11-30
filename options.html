@@ -48,10 +48,19 @@
         <span>Notes (optional — things to emphasize, e.g. "relocating to Berlin")</span>
         <textarea id="notes" rows="2"></textarea>
       </label>
+      <label class="checkrow">
+        <input id="inlineButton" type="checkbox" />
+        <span>Show a floating “Write cover letter” button when I highlight text on a page (like Grammarly)</span>
+      </label>
 
       <h2>Your CV</h2>
       <label class="field">
-        <span>Default CV text (used automatically when you generate)</span>
+        <span>Default CV (used automatically when you generate)</span>
+        <div class="row">
+          <button id="uploadBtn" class="smallbtn" type="button">⤒ Upload PDF / .txt</button>
+          <span class="muted" id="cvNote">Upload a file to fill the box below, or paste your CV directly.</span>
+          <input id="cvFile" type="file" accept=".txt,.md,.pdf,text/plain,application/pdf" hidden />
+        </div>
         <textarea id="cv" rows="12" placeholder="Paste your full CV / resume text here…"></textarea>
       </label>
 

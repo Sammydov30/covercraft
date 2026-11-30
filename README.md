@@ -13,8 +13,12 @@ A **Manifest V3** browser extension — no build step, just load it unpacked.
 
 ## ✨ Features
 
-- 🖱️ **Reads your highlighted text** on any page (or right-click → "Generate cover letter from selection")
-- 📄 **Your CV, your way** — save a default CV, or upload a `.txt` / paste one on the go
+- ✨ **Floating button** — highlight a job description and a "Write cover letter"
+  pill appears right next to it (Grammarly-style), opening an in-page panel. No
+  need to hunt for the toolbar icon. (Toggle it off in Settings if you prefer.)
+- 🖱️ Also works from the **toolbar icon** or right-click → "Generate cover letter from selection"
+- 📄 **Your CV, your way** — save a default CV, or upload a **PDF** or `.txt`
+  (or paste one) on the spot. PDF text is extracted in your browser.
 - 🎚️ **Tone control** — professional, enthusiastic, concise, or warm
 - 🛟 **Grounded** — the prompt forbids inventing experience not in your CV
 - 📋 **One-click copy** · ↻ regenerate
@@ -25,16 +29,21 @@ A **Manifest V3** browser extension — no build step, just load it unpacked.
 ```
 manifest.json      declares the MV3 extension, permissions, icons
 background.js      service worker → right-click context menu
-popup.html / .js   main UI: job description + CV + Generate + Copy
-options.html / .js settings: API key, default CV, personal details
+content.js/.css    injects the floating pill + the in-page panel iframe
+panel.html / .js   the in-page panel (Grammarly-style) opened by the pill
+popup.html / .js   toolbar UI: job description + CV + Generate + Copy
+options.html / .js settings: API key, default CV, personal details, toggles
 lib/
   storage.js       chrome.storage helpers (+ defaults)
   prompt.js        builds the cover-letter prompt   (pure, unit-tested)
   ai.js            calls an OpenAI-compatible API
+  readfile.js      reads a CV from PDF (pdf.js) or text
+vendor/            pinned pdf.js build (bundled — MV3 forbids remote code)
 ```
 
-The popup reads the page selection with `chrome.scripting`, merges it with your
-saved CV, and sends a carefully-constrained prompt to the model.
+The popup reads the page selection with `chrome.scripting`; the content script
+watches your selection directly and shows the pill. Both merge the job text with
+your saved CV and send a carefully-constrained prompt to the model.
 
 ## 🚀 Install (load unpacked)
 
@@ -47,9 +56,20 @@ saved CV, and sends a carefully-constrained prompt to the model.
 ## 🧑‍💻 Use It
 
 1. On any job posting, **highlight the job description**.
-2. Click the **CoverCraft** toolbar icon (the selection is picked up automatically).
+2. Click the **✉️ Write cover letter** pill that pops up next to your selection
+   (or the toolbar icon). A panel opens with the job text already filled in.
 3. Pick a tone and click **Generate cover letter**.
 4. **Copy** the result. Done. ✍️
+
+## 🤝 Share it with others
+
+Each person installs their own copy and uses their **own** free API key, so the
+usage cost is never on you. Two ways to share:
+
+- **Quick (friends / testers):** zip the folder and send it — they unzip and
+  "Load unpacked" (steps above). Good for a handful of people.
+- **Public (anyone):** publish to the **Chrome Web Store** (one-time \$5 developer
+  registration) so people install with one click and get auto-updates.
 
 ## 🧪 Development
 
@@ -62,7 +82,7 @@ Both run in CI on every push.
 
 ## 🔭 Roadmap
 
-- PDF/DOCX CV upload (bundle pdf.js for in-browser text extraction)
+- DOCX CV upload (PDF + text already supported)
 - Streaming output
 - Save a history of generated letters
 

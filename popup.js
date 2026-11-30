@@ -2,6 +2,7 @@
 
 import { generateCoverLetter } from "./lib/ai.js";
 import { systemPrompt, userPrompt } from "./lib/prompt.js";
+import { readCvFile } from "./lib/readfile.js";
 import { getAll, patchSettings, setCv, takePendingJD } from "./lib/storage.js";
 
 // Grab elements once.
@@ -88,13 +89,17 @@ async function copyOutput() {
   }
 }
 
-function uploadCv(file) {
-  const reader = new FileReader();
-  reader.onload = () => {
-    cvEl.value = String(reader.result ?? "").trim();
-    $("cvSource").textContent = "uploaded file";
-  };
-  reader.readAsText(file);
+async function uploadCv(file) {
+  const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+  setStatus(isPdf ? "Reading your PDF…" : "Reading your file…", "info");
+  try {
+    cvEl.value = await readCvFile(file);
+    $("cvSource").textContent = `uploaded ${file.name}`;
+    setStatus("CV loaded — click “Save as default” to keep it.", "success");
+    setTimeout(() => setStatus(""), 2500);
+  } catch (err) {
+    setStatus(`⚠️ ${err.message}`, "error");
+  }
 }
 
 // --- Wire up ----------------------------------------------------------------
@@ -132,7 +137,7 @@ async function init() {
   $("uploadBtn").addEventListener("click", () => $("cvFile").click());
   $("cvFile").addEventListener("change", (e) => {
     const file = e.target.files?.[0];
-    if (file) uploadCv(file);
+    if (file) void uploadCv(file);
     e.target.value = "";
   });
   toneEl.addEventListener("change", () => patchSettings({ tone: toneEl.value }));

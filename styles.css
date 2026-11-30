@@ -33,6 +33,13 @@ body.popup {
   overflow-y: auto;
 }
 
+/* ---- In-page panel (loaded in an iframe on web pages) ---- */
+body.panel {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
 /* ---- Top bar ---- */
 .bar {
   display: flex;
@@ -160,6 +167,25 @@ select {
 }
 .linkbtn:hover {
   text-decoration: underline;
+}
+
+/* ---- Checkbox row ---- */
+.checkrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 2px 0 6px;
+  font-size: 13px;
+  color: var(--ink-dim);
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.checkrow input {
+  width: auto;
+  margin-top: 2px;
+  accent-color: var(--accent);
+  flex: 0 0 auto;
 }
 
 /* ---- Status messages ---- */

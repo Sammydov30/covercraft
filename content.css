@@ -1,0 +1,41 @@
+/* Styles for the elements CoverCraft injects into web pages: the floating
+   "Write cover letter" pill and the slide-in panel frame. IDs are prefixed to
+   avoid clashing with the host page. */
+
+#covercraft-pill {
+  position: absolute;
+  z-index: 2147483646;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 999px;
+  background: #4f46e5;
+  color: #fff;
+  font: 600 13px/1 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+#covercraft-pill:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+}
+
+#covercraft-frame {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 400px;
+  max-width: calc(100vw - 32px);
+  height: 640px;
+  max-height: calc(100vh - 32px);
+  z-index: 2147483647;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(16, 16, 40, 0.28);
+  background: #fff;
+  color-scheme: light;
+}
