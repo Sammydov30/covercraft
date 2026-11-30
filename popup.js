@@ -1,6 +1,7 @@
 // Popup logic: read the page selection + saved CV, then generate a cover letter.
 
 import { generateCoverLetter } from "./lib/ai.js";
+import { cleanText } from "./lib/clean.js";
 import { systemPrompt, userPrompt } from "./lib/prompt.js";
 import { readCvFile } from "./lib/readfile.js";
 import { getAll, patchSettings, setCv, takePendingJD } from "./lib/storage.js";
@@ -67,7 +68,7 @@ async function generate() {
       systemPrompt(tone),
       userPrompt({ cv, jobDescription, profile: state.profile })
     );
-    outputEl.value = text;
+    outputEl.value = cleanText(text);
     outputWrap.hidden = false;
     setStatus("");
   } catch (err) {

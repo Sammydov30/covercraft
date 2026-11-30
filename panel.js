@@ -3,6 +3,7 @@
 // instead of re-reading the active tab, and Close talks to the host page.
 
 import { generateCoverLetter } from "./lib/ai.js";
+import { cleanText } from "./lib/clean.js";
 import { systemPrompt, userPrompt } from "./lib/prompt.js";
 import { readCvFile } from "./lib/readfile.js";
 import { getAll, patchSettings, setCv, takePendingJD } from "./lib/storage.js";
@@ -47,7 +48,7 @@ async function generate() {
       systemPrompt(toneEl.value),
       userPrompt({ cv, jobDescription, profile: state.profile })
     );
-    outputEl.value = text;
+    outputEl.value = cleanText(text);
     outputWrap.hidden = false;
     setStatus("");
   } catch (err) {
